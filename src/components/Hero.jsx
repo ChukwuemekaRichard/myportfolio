@@ -1,6 +1,7 @@
 import React from "react";
 import "./Hero.css";
 import { ArrowDownRight, Globe } from "lucide-react";
+import DownloadCvButton from "./DownloadCvButton";
 
 export default function Hero() {
   return (
@@ -39,6 +40,9 @@ export default function Hero() {
           <div className="hero-tags">
             <span className="hero-tag">UI/UX Design</span>
             <span className="hero-tag">Frontend &amp; Fullstack</span>
+          </div>
+          <div className="hero-actions">
+            <DownloadCvButton />
           </div>
         </div>
       </div>

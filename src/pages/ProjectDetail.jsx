@@ -58,7 +58,12 @@ export default function ProjectDetail() {
 
       {/* Project Main Header */}
       <header className="project-detail-header reveal-on-scroll">
-        <span className="project-category-tag">{project.category}</span>
+        <div className="project-header-tags">
+          <span className="project-category-tag">{project.category}</span>
+          {project.badge && (
+            <span className="project-detail-badge">{project.badge}</span>
+          )}
+        </div>
         <h1 className="project-title">{project.title}</h1>
         <p className="project-tagline">{project.description}</p>
       </header>

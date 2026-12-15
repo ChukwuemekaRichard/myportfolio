@@ -148,6 +148,14 @@
   background-color: var(--pill-bg, #efece6);
 }
 
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
 /* Responsiveness */
 @media (max-width: 1024px) {
   .hero-main-title {

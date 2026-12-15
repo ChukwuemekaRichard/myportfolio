@@ -191,6 +191,22 @@
   transform: scale(1.05);
 }
 
+.work-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 8;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  background-color: var(--accent-orange, #ff4a38);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
 /* Hover View Circle Badge in Grid View */
 .work-card-hover-badge {
   width: 96px;
@@ -295,6 +311,27 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.work-row-title-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.work-row-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 74, 56, 0.12);
+  border: 1px solid rgba(255, 74, 56, 0.32);
+  color: var(--accent-orange, #ff4a38);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .work-row-title {

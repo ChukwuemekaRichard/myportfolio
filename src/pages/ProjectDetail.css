@@ -61,14 +61,34 @@
   margin-bottom: 64px;
 }
 
+.project-header-tags {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
 .project-category-tag {
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--accent-orange, #ff4a38);
   font-weight: 600;
-  display: block;
-  margin-bottom: 16px;
+  display: inline-block;
+}
+
+.project-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background-color: var(--accent-orange, #ff4a38);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .project-title {

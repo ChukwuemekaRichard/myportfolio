@@ -1,3 +1,7 @@
+import vibetbioLanding from "../assets/vibetbio landing page screenshot.png";
+import vibetbio2 from "../assets/vibetbio2.png";
+import vibetbio3 from "../assets/vibetbio3.png";
+import vibetbio4 from "../assets/vibetbio4.png";
 import animpros1 from "../assets/animpros.png";
 import animpros2 from "../assets/animpros second asset.png";
 import pricetagImg from "../assets/pricetag.png";
@@ -16,6 +20,25 @@ import me2 from "../assets/me2.png";
 import gaze from "../assets/gaze.png";
 
 export const projectsData = [
+  {
+    id: 9,
+    slug: "vibetbio",
+    title: "Vibet Bio",
+    badge: "New · $5K SEDC Grant",
+    category: "Healthcare Management OS / Healthtech",
+    type: ["ui", "web"],
+    year: "2022 – Present",
+    image: vibetbioLanding,
+    bgColor: "#14264a",
+    client: "Vibet Bio (SEDC $5,000 Grant Winner)",
+    role: "UI/UX Designer · Logo Designer · Frontend Developer",
+    description: "A role-based healthcare management OS digitizing Nigerian clinical workflows—with dedicated dashboards for every medical role and a companion Patient web app.",
+    challenge: "Manual, paper-heavy healthcare operations across Nigerian clinics caused slow patient intake, fragmented records, and unclear handoffs between departments. Digitizing this required strictly separating responsibilities across clinical staff without breaking real-time coordination or leaving patients out of the loop.",
+    solution: "Designed the brand identity, logo, and end-to-end UI/UX in Figma and built the frontend in React and Vanilla CSS. Vibet Bio gives Nurses, Doctors, MROs, HCS staff, Imaging Officers, Lab Testers, and Admins purpose-built dashboards running on one live patient record—paired with a separate Patient web app for continuous care. The startup won a $5,000 grant from SEDC.",
+    tech: ["React", "Figma", "Vanilla CSS", "Vite"],
+    liveUrl: "https://vibetbio.com",
+    gallery: [vibetbioLanding, vibetbio2, vibetbio3, vibetbio4],
+  },
   {
     id: 1,
     slug: "seabed",
@@ -145,6 +168,7 @@ export const projectsData = [
   {
     id: 8,
     slug: "animpros",
+
     title: "Animpros",
     category: "Animal Care Platform / Business Network",
     type: "web",
@@ -161,3 +185,15 @@ export const projectsData = [
     gallery: [animpros1, animpros2],
   },
 ];
+
+/**
+ * Returns true if a project matches the selected portfolio filter tab.
+ * Supports single-string `type` or multi-category array `type`.
+ */
+export function matchesProjectFilter(project, filter) {
+  if (filter === "all") return true;
+  if (Array.isArray(project.type)) {
+    return project.type.includes(filter);
+  }
+  return project.type === filter;
+}

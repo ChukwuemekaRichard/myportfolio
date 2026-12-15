@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Work.css";
 import { ArrowUpRight, Grid, List, ArrowLeft } from "lucide-react";
-import { projectsData } from "../data/projectsData";
+import { projectsData, matchesProjectFilter } from "../data/projectsData";
 
 export default function WorkPage() {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -20,10 +20,9 @@ export default function WorkPage() {
   const velocity = useRef({ x: 0, y: 0 });
   const animationFrame = useRef(null);
 
-  const filteredProjects = projectsData.filter((p) => {
-    if (activeFilter === "all") return true;
-    return p.type === activeFilter;
-  });
+  const filteredProjects = projectsData.filter((p) =>
+    matchesProjectFilter(p, activeFilter)
+  );
 
   // Track mouse coordinates for list view hover preview card
   const handleMouseMove = (e) => {
@@ -113,7 +112,7 @@ export default function WorkPage() {
               setActiveProject(null);
             }}
           >
-            Web Dev ({projectsData.filter((p) => p.type === "web").length})
+            Web Dev ({projectsData.filter((p) => matchesProjectFilter(p, "web")).length})
           </button>
           <button
             className={`work-tab-btn ${activeFilter === "ui" ? "is-active" : ""}`}
@@ -122,7 +121,7 @@ export default function WorkPage() {
               setActiveProject(null);
             }}
           >
-            UI / UX ({projectsData.filter((p) => p.type === "ui").length})
+            UI / UX ({projectsData.filter((p) => matchesProjectFilter(p, "ui")).length})
           </button>
         </div>
 
@@ -166,6 +165,10 @@ export default function WorkPage() {
                     loading="lazy"
                   />
                 </div>
+
+                {project.badge && (
+                  <span className="work-card-badge">{project.badge}</span>
+                )}
 
                 {/* Floating Hover View Circle Badge */}
                 <div className="work-card-hover-badge">
@@ -212,7 +215,12 @@ export default function WorkPage() {
                 onMouseLeave={() => setActiveProject(null)}
               >
                 <div className="work-row-title-col">
-                  <h2 className="work-row-title">{project.title}</h2>
+                  <div className="work-row-title-header">
+                    <h2 className="work-row-title">{project.title}</h2>
+                    {project.badge && (
+                      <span className="work-row-badge">{project.badge}</span>
+                    )}
+                  </div>
                   <span className="work-row-category">{project.category}</span>
                 </div>
 

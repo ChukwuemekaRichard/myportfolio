@@ -15,8 +15,7 @@ import ProjectDetail from "./pages/ProjectDetail";
 import AboutPage from "./pages/About";
 import ServicesPage from "./pages/Services";
 
-import avatarFocused from "./assets/avatar_focused.png";
-import FloatingAvatar from "./components/FloatingAvatar";
+import DownloadCvButton from "./components/DownloadCvButton";
 
 function HomeView() {
   return (
@@ -185,8 +184,8 @@ export default function Portfolio() {
         </button>
       </nav>
 
-      {/* Floating Hover-Swap Avatar Widget */}
-      <FloatingAvatar />
+      {/* Floating Download CV Button */}
+      <DownloadCvButton className="floating-cv-btn" />
 
       {/* Main Content View Container with Uncovering Coverture Page Wrapper */}
       <main className="main-content">

@@ -3,7 +3,7 @@ import "./Gallery3D.css";
 import { ArrowUpRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useScrollReveal } from "../hooks/useScrollReveal";
-import { projectsData } from "../data/projectsData";
+import { projectsData, matchesProjectFilter } from "../data/projectsData";
 
 export default function Gallery3D() {
   const sectionRef = useRef(null);
@@ -16,10 +16,9 @@ export default function Gallery3D() {
   const navigate = useNavigate();
 
   // Filter projects by active tab
-  const filteredProjects = projectsData.filter((p) => {
-    if (activeFilter === "all") return true;
-    return p.type === activeFilter;
-  });
+  const filteredProjects = projectsData.filter((p) =>
+    matchesProjectFilter(p, activeFilter)
+  );
 
   // Enable scroll reveal fade-in animations for headers
   useScrollReveal(activeFilter);
@@ -154,6 +153,9 @@ export default function Gallery3D() {
           >
             <div className="project-row-left">
               <h2 className="project-title">{project.title}</h2>
+              {project.badge && (
+                <span className="project-highlight-badge">{project.badge}</span>
+              )}
             </div>
 
             <div className="project-row-right">

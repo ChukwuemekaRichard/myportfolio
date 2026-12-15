@@ -9,6 +9,7 @@ import rubiksImg from "../assets/rubicks cube.jpg";
 import tableTennisImg from "../assets/table_tennis.png";
 import avatarFocused from "../assets/avatar_focused.png";
 import avatarSmiling from "../assets/avatar_smiling.png";
+import DownloadCvButton from "../components/DownloadCvButton";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import "./About.css";
 
@@ -291,12 +292,15 @@ export default function AboutPage() {
       {/* Footer CTA */}
       <footer className="about-footer-cta reveal-on-scroll">
         <h2>Want to work together or discuss a project?</h2>
-        <a href="mailto:emekaokoro281@gmail.com" className="btn-get-in-touch">
-          <span>Let's talk</span>
-          <div className="badge-icon">
-            <ArrowUpRight size={18} />
-          </div>
-        </a>
+        <div className="about-cta-actions">
+          <a href="mailto:emekaokoro281@gmail.com" className="btn-get-in-touch">
+            <span>Let's talk</span>
+            <div className="badge-icon">
+              <ArrowUpRight size={18} />
+            </div>
+          </a>
+          <DownloadCvButton />
+        </div>
       </footer>
     </div>
   );
